@@ -33,7 +33,7 @@ public class PedroPathingTeleOpTest extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        follower.setPose(startPose);// this should be changed to take the last position of the robot form otonomus mode once that is implemented
+        follower.setPose(startPose);// TODO: this should be changed to take the last position of the robot form otonomus mode once that is implemented
         follower.update();
     }
 
@@ -68,7 +68,6 @@ int a = 0;
             telemetry.addData("heading", follower.pose().heading());
             if (gamepad1.x){
                 follower.setPose(startPose);// this is temporary i nead to change this later.
-                follower.update(startPose.heading());
             }
             if (gamepad1.b){
                 a --;
