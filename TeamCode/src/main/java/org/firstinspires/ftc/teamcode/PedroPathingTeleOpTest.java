@@ -22,6 +22,11 @@ public class PedroPathingTeleOpTest extends OpMode {
     Follower follower;
     PoseFactory p = PoseFactory.degrees();
     Pose startPose = p.of(0,0,0);
+
+    private DcMotorEx turretX;
+//    private DcMotorEx transfer;
+    private DcMotorEx intake;
+    private DcMotorEx launcher;
 //    private final ElapsedTime runtime = new ElapsedTime();
 //
 //    private DcMotorEx backLeftMotor;
@@ -34,7 +39,25 @@ public class PedroPathingTeleOpTest extends OpMode {
     public void init() {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);// TODO: this should be changed to take the last position of the robot form otonomus mode once that is implemented
+
+        turretX = hardwareMap.get(DcMotorEx.class, "turretX");
+//        transfer = hardwareMap.get(DcMotorEx.class, "transfer");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
+        launcher = hardwareMap.get(DcMotorEx.class, "launcher");
+
+        turretX.setDirection(DcMotorSimple.Direction.FORWARD);
+//        transfer.setDirection(DcMotorSimple.Direction.FORWARD);
+        intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        launcher.setDirection(DcMotorSimple.Direction.FORWARD);
+
         follower.update();
+        DcMotorEx[] turret = new DcMotorEx[]{turretX, intake, launcher};
+        for (DcMotorEx motor : turret) {
+//            this is the old breaking system.
+            motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        }
     }
 
 //    @Override
@@ -72,6 +95,18 @@ int a = 0;
             if (gamepad1.b){
                 a --;
             }
+        }
+        double powerTurretX = gamepad1.left_trigger-gamepad1.right_trigger;
+        turretX.setPower(powerTurretX/4);
+        if (gamepad1.y){
+            intake.setPower(-1.0);
+        }else{
+            intake.setPower(0);
+        }
+        if (gamepad1.left_bumper){
+            launcher.setPower(1.0);
+        }else{
+            launcher.setPower(0);
         }
     }
 }
