@@ -96,7 +96,7 @@ int a = 0;
                 a --;
             }
         }
-        double powerTurretX = gamepad1.left_trigger-gamepad1.right_trigger;
+        double powerTurretX = gamepad1.left_trigger-gamepad1.right_trigger;// this is for turning the turret
         turretX.setPower(powerTurretX/4);
         if (gamepad1.y){
             intake.setPower(-1.0);
