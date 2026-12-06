@@ -30,7 +30,7 @@ public class PedroPathingAuto extends OpMode {
 
     // same height of zero unless playing at an incline
     // dont edit these values unless you know
-    private static final double START_X  = 8,  START_Y  = 60, START_H = 0;
+    private static final double START_X = 8, START_Y = 60, START_H = 0;
 
     private static final double HIVE_X = 48, HIVE_Y = 20;
 
@@ -38,26 +38,24 @@ public class PedroPathingAuto extends OpMode {
     private static final double SHOOT_H = Math.toDegrees(Math.atan2(HIVE_Y - SHOOT_Y, HIVE_X - SHOOT_X));  // about -49deg, turns right to face the hive
 
     private static final double GARDEN_START_X = 9, GARDEN_START_Y = 53;
-    private static final double GARDEN_END_X   = 9, GARDEN_END_Y   = 74;
+    private static final double GARDEN_END_X = 9, GARDEN_END_Y = 74;
     private static final double GARDEN_H = 90;
 
     private static final double PARK_X = 71, PARK_Y = 74, PARK_H = 0;
 
     private static final double LAUNCH_TIMEOUT_MS = 3000; // max time per volley of 4 pollen, can be adjusted
-    private static final double PATH_TIMEOUT_MS   = 4000; // path timeout
+    private static final double PATH_TIMEOUT_MS = 4000; // path timeout
     private static final double SETTLE_TIMEOUT_MS = 750;  // max time to wait for a turn to finish
 
     private static final double LAUNCHER_POWER = 1.0;   // TODO: this is hard-coded, so becomes less overtime as battery wears out
-    private static final double INTAKE_POWER   = -1.0;  // from teleop. negative means it should pull pollen in
-    private static final double SPINUP_MS      = 1000;  // let the launcher reach speed before feeding pollen into it
-
+    private static final double INTAKE_POWER = -1.0;  // from teleop. negative means it should pull pollen in
+    private static final double SPINUP_MS = 1000;  // let the launcher reach speed before feeding pollen into it
+    private final ElapsedTime launchTimer = new ElapsedTime();
     private Follower follower;
     private boolean isRed = false;
-
     private DcMotorEx turretX;
     private DcMotorEx intake;
     private DcMotorEx launcher;
-    private final ElapsedTime launchTimer = new ElapsedTime();
 
     @Override
     public void init() {
@@ -65,8 +63,8 @@ public class PedroPathingAuto extends OpMode {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
 
-        turretX  = hardwareMap.get(DcMotorEx.class, "turretX");
-        intake   = hardwareMap.get(DcMotorEx.class, "intake");
+        turretX = hardwareMap.get(DcMotorEx.class, "turretX");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
 
         turretX.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -104,19 +102,19 @@ public class PedroPathingAuto extends OpMode {
     @Override
     public void start() {
         // load the variables as actual poses, using fieldPose to check if we're blue or red
-        Pose startPose       = fieldPose(START_X, START_Y, START_H);
-        Pose offWallPose     = fieldPose(SHOOT_X, SHOOT_Y, START_H); // still facing forward
-        Pose shootPose       = fieldPose(SHOOT_X, SHOOT_Y, SHOOT_H); // facing the hive
-        Pose turnLeftPose    = fieldPose(SHOOT_X, SHOOT_Y, GARDEN_H); // parallel to the wall
+        Pose startPose = fieldPose(START_X, START_Y, START_H);
+        Pose offWallPose = fieldPose(SHOOT_X, SHOOT_Y, START_H); // still facing forward
+        Pose shootPose = fieldPose(SHOOT_X, SHOOT_Y, SHOOT_H); // facing the hive
+        Pose turnLeftPose = fieldPose(SHOOT_X, SHOOT_Y, GARDEN_H); // parallel to the wall
         Pose gardenStartPose = fieldPose(GARDEN_START_X, GARDEN_START_Y, GARDEN_H);
-        Pose gardenEndPose   = fieldPose(GARDEN_END_X, GARDEN_END_Y, GARDEN_H);
-        Pose parkPose        = fieldPose(PARK_X, PARK_Y, PARK_H);
+        Pose gardenEndPose = fieldPose(GARDEN_END_X, GARDEN_END_Y, GARDEN_H);
+        Pose parkPose = fieldPose(PARK_X, PARK_Y, PARK_H);
 
-        Path offWall     = line(startPose, offWallPose).constant(heading(START_H));
-        Path toGarden    = line(turnLeftPose, gardenStartPose).constant(heading(GARDEN_H));
+        Path offWall = line(startPose, offWallPose).constant(heading(START_H));
+        Path toGarden = line(turnLeftPose, gardenStartPose).constant(heading(GARDEN_H));
         Path sweepGarden = line(gardenStartPose, gardenEndPose).constant(heading(GARDEN_H));
         Path backToShoot = line(gardenEndPose, shootPose).constant(heading(SHOOT_H));
-        Path toPark      = line(shootPose, parkPose).constant(heading(PARK_H));
+        Path toPark = line(shootPose, parkPose).constant(heading(PARK_H));
 
         follower.setPose(startPose);
 
@@ -225,18 +223,21 @@ public class PedroPathingAuto extends OpMode {
     private void startLauncher() {
         launcher.setPower(LAUNCHER_POWER);
     }
-    private void stopLauncher()  {
+
+    private void stopLauncher() {
         if (launcher != null) launcher.setPower(0);
     }
+
     private boolean launcherEmpty() {
-	    // TODO: we need sensor to tell when all 4 pollen are gone,
-	    // so every volley just runs the full LAUNCH_TIMEOUT_MS
-	    return false;
+        // TODO: we need sensor to tell when all 4 pollen are gone,
+        // so every volley just runs the full LAUNCH_TIMEOUT_MS
+        return false;
     }
 
     private void startIntake() {
         intake.setPower(INTAKE_POWER);
     }
+
     private void stopIntake() {
         if (intake != null) intake.setPower(0);
     }
