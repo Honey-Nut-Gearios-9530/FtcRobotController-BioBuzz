@@ -116,7 +116,7 @@ int a = 0;
         }
         if (gamepad1.dpadRightWasPressed()){
             if (launcherPower >= 0){
-                launcherPower -= 0.1;
+                launcherPower -= LAUNCHER_POWER_STEP;
                 if (launcher.getPower()>0){
                     launcher.setPower(launcherPower);
                 }
