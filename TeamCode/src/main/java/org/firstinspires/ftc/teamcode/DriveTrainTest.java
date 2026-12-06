@@ -12,7 +12,9 @@ import com.qualcomm.robotcore.util.Range;
 @TeleOp(name = "Drivetrain Test", group = "Iterative OpMode")
 public class DriveTrainTest extends OpMode {
     private final ElapsedTime runtime = new ElapsedTime();
-
+    //this initialises a varyabal that is used so the stuff in the if statment runs only once.
+    int a = 0;
+    int b = 0;
     private DcMotorEx backLeftMotor;
     private DcMotorEx backRightMotor;
     private DcMotorEx frontLeftMotor;
@@ -47,9 +49,7 @@ public class DriveTrainTest extends OpMode {
     public void start() {
         runtime.reset();
     }
-    //this initialises a varyabal that is used so the stuff in the if statment runs only once.
-    int a = 0;
-    int b = 0;
+
     @Override
     public void loop() {
         double strafe = gamepad1.left_stick_x; // WHY DOES THIS WORK
@@ -57,10 +57,10 @@ public class DriveTrainTest extends OpMode {
         double drive = -gamepad1.left_stick_y;
         //this is a test for a new breaking system
         //i changed it to use the double varyabls ensted of getign the gampads psotion
-        if(strafe ==0 && turn == 0 && drive==0){
+        if (strafe == 0 && turn == 0 && drive == 0) {
             //this makes the thing run only once untuill the robot controler sends a command
-            if(a==0) {
-                b=0;
+            if (a == 0) {
+                b = 0;
                 int backLeft = backLeftMotor.getCurrentPosition();
                 int backRight = backRightMotor.getCurrentPosition();
                 int frontLeft = frontLeftMotor.getCurrentPosition();
@@ -71,7 +71,7 @@ public class DriveTrainTest extends OpMode {
                 frontLeftMotor.setTargetPosition(frontLeft);
                 frontRightMotor.setTargetPosition(frontRight);
                 //this makes shure the loop only runs once.
-                a+=1;
+                a += 1;
                 //this is temporary telemetry to test the bad motor remove this after test.
                 telemetry.addData("motor thing form get curnet position", backRightMotor.getCurrentPosition());//deleet this later
                 telemetry.update();//deleet this later
@@ -93,7 +93,7 @@ public class DriveTrainTest extends OpMode {
         } else { //this is the code that moves the robot if you enter an input on the controler
             a = 0;
             //this makes shure this hapens only once so the moters dont repetadly turn on and off
-            if (b==0) {
+            if (b == 0) {
                 backLeftMotor.setPower(0);
                 backRightMotor.setPower(0);
                 frontLeftMotor.setPower(0);
@@ -102,7 +102,7 @@ public class DriveTrainTest extends OpMode {
                 backRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 frontRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-                b+=1;
+                b += 1;
             }
 
             telemetry.addData("-gamepad1.left_stick_y", -gamepad1.left_stick_y);

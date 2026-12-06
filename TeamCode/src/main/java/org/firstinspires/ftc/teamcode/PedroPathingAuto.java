@@ -25,9 +25,9 @@ public class PedroPathingAuto extends OpMode {
 
     // TODO: fix these placeholder nums
     // same height of zero unless playing at an incline
-    private static final double START_X = 8,  START_Y = 60,  START_H = 0;   //against the wall
+    private static final double START_X = 8, START_Y = 60, START_H = 0;   //against the wall
     private static final double LAUNCH_X = 48, LAUNCH_Y = 72, LAUNCH_H = 0; //aimed at target/hive
-    private static final double PARK_X = 10,  PARK_Y = 30,  PARK_H = 0;     //inside loading
+    private static final double PARK_X = 10, PARK_Y = 30, PARK_H = 0;     //inside loading
 
     private static final double LAUNCH_TIMEOUT_MS = 5000; //max time to fire 4 preloaded balls, could be adjusted
 
@@ -59,12 +59,12 @@ public class PedroPathingAuto extends OpMode {
     @Override
     public void start() {
         // load the variables as actual poses, using fieldPose to check if we're blue or red
-        Pose startPose  = fieldPose(START_X, START_Y, START_H);
+        Pose startPose = fieldPose(START_X, START_Y, START_H);
         Pose launchPose = fieldPose(LAUNCH_X, LAUNCH_Y, LAUNCH_H);
-        Pose parkPose   = fieldPose(PARK_X, PARK_Y, PARK_H);
+        Pose parkPose = fieldPose(PARK_X, PARK_Y, PARK_H);
 
         Path toLaunch = line(startPose, launchPose).constant(heading(LAUNCH_H));
-        Path toPark   = line(launchPose, parkPose).constant(heading(PARK_H));
+        Path toPark = line(launchPose, parkPose).constant(heading(PARK_H));
 
         follower.setPose(startPose);
 
@@ -119,14 +119,16 @@ public class PedroPathingAuto extends OpMode {
     }
 
     private void startLauncher() {
-	    // TODO: need launcher prototype finished from hardware team
+        // TODO: need launcher prototype finished from hardware team
     }
-    private void stopLauncher()  {
-	    // TODO: need launcher prototype finished from hardware team
+
+    private void stopLauncher() {
+        // TODO: need launcher prototype finished from hardware team
     }
+
     private boolean launcherEmpty() {
-	    // TODO: need launcher prototype finished from hardware team
-	    // return false for now though
-	    return false;
+        // TODO: need launcher prototype finished from hardware team
+        // return false for now though
+        return false;
     }
 }

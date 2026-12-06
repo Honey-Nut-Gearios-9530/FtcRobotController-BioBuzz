@@ -1,41 +1,42 @@
 package org.firstinspires.ftc.teamcode;
 
 //import static com.pedropathing.follower.ManualDrive.*;
+
 import com.pedropathing.api.PoseFactory;
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-import com.pedropathing.drivetrain.DrivePowers;
-import com.pedropathing.follower.ManualDrive;
-
 @TeleOp(name = "PedroPathing TeleOp Test", group = "Iterative OpMode")
 public class PedroPathingTeleOpTest extends OpMode {
+    private static final double LAUNCHER_POWER_STEP = 0.1;
     Follower follower;
     PoseFactory p = PoseFactory.degrees();
-    Pose startPose = p.of(0,0,0);
-
-    private static final double LAUNCHER_POWER_STEP = 0.1;
-    
+    Pose startPose = p.of(0, 0, 0);
+    //    @Override
+//    public void start() {
+//        runtime.reset();
+//    }
+    double launcherPower = 1.0;
+    int a = 0;
     private DcMotorEx turretX;
-//    private DcMotorEx transfer;
-    private DcMotorEx intake;
-    private DcMotorEx launcher;
 //    private final ElapsedTime runtime = new ElapsedTime();
 //
 //    private DcMotorEx backLeftMotor;
 //    private DcMotorEx backRightMotor;
 //    private DcMotorEx frontLeftMotor;
 //    private DcMotorEx frontRightMotor;
-
+    //    private DcMotorEx transfer;
+    private DcMotorEx intake;
+    private DcMotorEx launcher;
 
     @Override
     public void init() {
@@ -62,15 +63,9 @@ public class PedroPathingTeleOpTest extends OpMode {
         }
     }
 
-//    @Override
-//    public void start() {
-//        runtime.reset();
-//    }
-double launcherPower = 1.0;
-int a = 0;
     @Override
     public void loop() {
-        if (a==0){
+        if (a == 0) {
             ManualDrive.driveOrHold(
                     follower,
                     -gamepad1.left_stick_y,
@@ -78,8 +73,8 @@ int a = 0;
                     -gamepad1.right_stick_x
             );
             follower.update();
-            if (gamepad1.a){
-                a ++;
+            if (gamepad1.a) {
+                a++;
             }
         }
         if (a == 1) {
@@ -92,43 +87,43 @@ int a = 0;
             ManualDrive.driveOrHold(follower, powers);
             follower.update();
             telemetry.addData("heading", follower.pose().heading());
-            if (gamepad1.x){
+            if (gamepad1.x) {
                 follower.setPose(startPose);// this is temporary i nead to change this later.
             }
-            if (gamepad1.b){
-                a --;
+            if (gamepad1.b) {
+                a--;
             }
         }
-        double powerTurretX = gamepad1.left_trigger-gamepad1.right_trigger;// this is for turning the turret
-        turretX.setPower(powerTurretX/4);
-        if (gamepad1.y){
+        double powerTurretX = gamepad1.left_trigger - gamepad1.right_trigger;// this is for turning the turret
+        turretX.setPower(powerTurretX / 4);
+        if (gamepad1.y) {
             intake.setPower(-1.0);
-        }else{
+        } else {
             intake.setPower(0);
         }
-        if (gamepad1.dpadLeftWasPressed()){
-            if (launcherPower <= 1){
+        if (gamepad1.dpadLeftWasPressed()) {
+            if (launcherPower <= 1) {
                 launcherPower += LAUNCHER_POWER_STEP;
-                if (launcher.getPower()>0){
+                if (launcher.getPower() > 0) {
                     launcher.setPower(launcherPower);
                 }
             }
         }
-        if (gamepad1.dpadRightWasPressed()){
-            if (launcherPower >= 0){
+        if (gamepad1.dpadRightWasPressed()) {
+            if (launcherPower >= 0) {
                 launcherPower -= LAUNCHER_POWER_STEP;
-                if (launcher.getPower()>0){
+                if (launcher.getPower() > 0) {
                     launcher.setPower(launcherPower);
                 }
             }
         }
-        if (launcherPower<0){
-            launcherPower=0;
+        if (launcherPower < 0) {
+            launcherPower = 0;
         }
-        if (gamepad1.leftBumperWasPressed()){
+        if (gamepad1.leftBumperWasPressed()) {
             launcher.setPower(launcherPower);
         }
-        if(gamepad1.rightBumperWasPressed()){
+        if (gamepad1.rightBumperWasPressed()) {
             launcher.setPower(0);
         }
         telemetry.addData("launcher power:", launcherPower);
