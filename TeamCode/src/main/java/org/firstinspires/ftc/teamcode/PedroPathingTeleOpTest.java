@@ -23,6 +23,8 @@ public class PedroPathingTeleOpTest extends OpMode {
     PoseFactory p = PoseFactory.degrees();
     Pose startPose = p.of(0,0,0);
 
+    private static final double LAUNCHER_POWER_STEP = 0.1;
+    
     private DcMotorEx turretX;
 //    private DcMotorEx transfer;
     private DcMotorEx intake;
