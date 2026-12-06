@@ -64,6 +64,7 @@ public class PedroPathingTeleOpTest extends OpMode {
 //    public void start() {
 //        runtime.reset();
 //    }
+double launcherPower = 1.0;
 int a = 0;
     @Override
     public void loop() {
@@ -103,10 +104,32 @@ int a = 0;
         }else{
             intake.setPower(0);
         }
-        if (gamepad1.left_bumper){
-            launcher.setPower(1.0);
-        }else{
+        if (gamepad1.dpadLeftWasPressed()){
+            if (launcherPower <= 1){
+                launcherPower += 0.1;
+                if (launcher.getPower()>0){
+                    launcher.setPower(launcherPower);
+                }
+            }
+        }
+        if (gamepad1.dpadRightWasPressed()){
+            if (launcherPower >= 0){
+                launcherPower -= 0.1;
+                if (launcher.getPower()>0){
+                    launcher.setPower(launcherPower);
+                }
+            }
+        }
+        if (launcherPower<0){
+            launcherPower=0;
+        }
+        if (gamepad1.leftBumperWasPressed()){
+            launcher.setPower(launcherPower);
+        }
+        if(gamepad1.rightBumperWasPressed()){
             launcher.setPower(0);
         }
+        telemetry.addData("launcher power:", launcherPower);
+        telemetry.update();
     }
 }
